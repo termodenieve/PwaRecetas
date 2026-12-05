@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d9534f"><meta name="description" content="Tu libreta personal de recetas, siempre a mano y sin conexión.">
+  <link rel="manifest" href="./manifest.json"><link rel="icon" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css"><script src="./app.js" defer></script><title>Notas de Cocina · Recetario</title>
+</head>
+<body>
+  <header class="top"><a class="brand" href="#recetas"><span aria-hidden="true">✦</span> Notas de Cocina</a><span class="tag">TU LIBRETA PERSONAL</span></header>
+  <main>
+    <section id="recetas" aria-labelledby="recipes-heading">
+      <div class="intro"><p class="eyebrow">HECHO EN CASA, GUARDADO AQUÍ</p><h1 id="recipes-heading">Tus recetas.<br>Un poquito de ti.</h1><p>Esas ideas que siempre quieres volver a cocinar.</p></div>
+      <div class="section-heading"><h2>Mis recetas <span id="count"></span></h2><button type="button" class="primary" data-view="nueva">＋ Nueva nota</button></div>
+      <label class="search">Buscar una receta<input id="search" type="search" placeholder="Busca por título o ingrediente…"></label>
+      <div id="filters" class="filters" aria-label="Filtrar por categoría"><button aria-pressed="true" data-category="Todas">Todas</button><button aria-pressed="false" data-category="Desayuno">Desayuno</button><button aria-pressed="false" data-category="Comida">Comida</button><button aria-pressed="false" data-category="Postre">Postre</button></div>
+      <div id="recipe-list" class="cards"></div><p id="empty" hidden>No hay recetas aquí todavía. Prueba otra búsqueda o crea una nota.</p>
+      <p class="footnote">Una buena receta merece quedarse.</p>
+    </section>
+    <section id="nueva" hidden aria-labelledby="new-heading"><p class="eyebrow">DE TU COCINA A TU LIBRETA</p><h1 id="new-heading">Algo rico empieza aquí.</h1><p>Guarda los ingredientes y ese toque especial.</p>
+      <form id="recipe-form" class="panel"><label>Título de la receta<input name="title" required maxlength="100" placeholder="Ej. Panqueques de domingo"></label><div class="form-row"><label>Categoría<select name="category"><option>Desayuno</option><option>Comida</option><option>Postre</option></select></label><label>Tiempo estimado<input name="time" required maxlength="40" placeholder="30 min"></label></div><label>Ingredientes<textarea name="ingredients" required maxlength="10000" rows="5" placeholder="Una cantidad y un ingrediente por línea"></textarea></label><label>Notas y pasos<textarea name="notes" required maxlength="20000" rows="6" placeholder="¿Cómo se prepara? Aquí van tus secretos…"></textarea></label><button class="primary" type="submit">Guardar Receta</button></form>
+    </section>
+    <section id="guia" hidden aria-labelledby="guide-heading"><p class="eyebrow">UN POCO DE AYUDA EN LA COCINA</p><h1 id="guide-heading">Menos dudas.<br>Más sabor.</h1><p>Medidas y equivalencias, incluso sin internet.</p>
+      <div class="panel"><h2>Conversor rápido</h2><label>Conversión<select id="conversion"><option value="cups">Tazas → mililitros</option><option value="ounces">Onzas de peso → gramos</option><option value="fahrenheit">Fahrenheit → Celsius</option></select></label><label>Cantidad<input id="amount" type="number" step="any" value="1"></label><output id="result" aria-live="polite"></output><p class="muted">Usamos una taza de 240 ml y una onza de peso de 28.3495 g. El volumen de una taza no indica el peso del ingrediente.</p></div>
+      <div class="panel"><h2>Equivalencias a mano</h2><div class="table-wrap"><table><caption>Referencia de cocina aproximada</caption><tbody><tr><th scope="row">1 cucharada</th><td>15 ml · 3 cucharaditas</td></tr><tr><th scope="row">1 cucharadita</th><td>5 ml</td></tr><tr><th scope="row">1 taza</th><td>240 ml · 16 cucharadas</td></tr><tr><th scope="row">1 pizca</th><td>Lo que tomas con dos dedos; variable</td></tr><tr><th scope="row">Horno suave</th><td>150 °C · 302 °F</td></tr><tr><th scope="row">Horno medio</th><td>180 °C · 356 °F</td></tr><tr><th scope="row">Horno fuerte</th><td>220 °C · 428 °F</td></tr></tbody></table></div></div>
+      <div class="panel"><h2>Tu cocina, a donde vayas</h2><p>Después de la primera carga completa, la interfaz y el conversor estarán disponibles sin conexión. Tus recetas se guardan solo en este navegador; borrar sus datos también elimina las notas.</p><p id="offline-status" class="muted">Preparando disponibilidad sin conexión…</p><button id="install" class="primary" hidden>Instalar Recetario</button><p id="install-help" class="muted">Para instalar, usa el menú del navegador: “Instalar aplicación” o “Agregar a pantalla de inicio” cuando esté disponible.</p></div>
+    </section>
+    <p id="message" role="status" aria-live="polite"></p>
+  </main>
+  <nav class="bottom" aria-label="Navegación principal"><button data-view="recetas" aria-current="page"><span aria-hidden="true">▤</span>Mis recetas</button><button data-view="nueva"><span aria-hidden="true">＋</span>Nueva nota</button><button data-view="guia"><span aria-hidden="true">◉</span>Guía de cocina</button></nav>
+  <dialog id="detail"><div class="dialog-top"><span class="eyebrow">DE TU LIBRETA</span><button id="close-detail" aria-label="Cerrar detalle">✕</button></div><h2 id="detail-title"></h2><p id="detail-meta" class="muted"></p><h3>Ingredientes</h3><p id="detail-ingredients" class="preserve"></p><h3>Notas y pasos</h3><p id="detail-notes" class="preserve"></p><button id="delete-recipe" class="danger">Eliminar receta</button></dialog>
+</body></html>
